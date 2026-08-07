@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHITA LIVING Reclining Comfort — 落地页策略与指南</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1C1B1A',
+            'ink-soft': '#2A2725',
+            sand: '#F8F6F2',
+            white2: '#FFFFFF',
+            camel: '#A37B5C',
+            'camel-d': '#8A6748',
+            'camel-l': '#C9A887',
+            tea: '#F3EFEA',
+            line: '#DCD7D0',
+            'line-soft': '#E8E4DE',
+            muted: '#4A4543',
+            'muted-l': '#6B655E',
+          },
+          fontSize: {
+            'xs2': ['13px', '1.6'],
+          },
+          fontFamily: {
+            serif: ['"Noto Serif SC"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans SC"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { font-family: 'Noto Sans SC', system-ui, sans-serif; background: #F8F6F2; color: #1C1B1A; font-size: 16px; line-height: 1.8; }
+    .font-display { font-family: 'Noto Serif SC', Georgia, serif; }
+
+    /* All body text uses deep coffee-black for high contrast */
+    p, li, span, td { color: #2A2725; }
+
+    /* Nav link */
+    .nav-link {
+      position: relative;
+      transition: color .2s;
+      color: #4A4543;
+      font-weight: 500;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -22px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #A37B5C;
+      transition: width .3s ease;
+    }
+    .nav-link:hover { color: #A37B5C; }
+    .nav-link:hover::after,
+    .nav-link.active::after { width: 100%; }
+    .nav-link.active { color: #A37B5C; font-weight: 600; }
+
+    /* Tab system */
+    .tab-btn {
+      transition: all .25s;
+      border-bottom: 2px solid transparent;
+      color: #4A4543;
+      font-weight: 500;
+      padding-bottom: 10px;
+    }
+    .tab-btn:hover { color: #1C1B1A; }
+    .tab-btn.active {
+      color: #A37B5C;
+      border-bottom-color: #A37B5C;
+      font-weight: 700;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn .4s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Accordion */
+    details summary { list-style: none; cursor: pointer; }
+    details summary::-webkit-details-marker { display: none; }
+    details .chevron { transition: transform .3s ease; }
+    details[open] .chevron { transform: rotate(180deg); }
+    details[open] .acc-body { animation: fadeIn .3s ease; }
+
+    /* Editorial table */
+    .ed-table { border-collapse: collapse; width: 100%; }
+    .ed-table th {
+      text-align: left;
+      padding: 16px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1C1B1A;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 2px solid #DCD7D0;
+      background: #F3EFEA;
+    }
+    .ed-table td {
+      padding: 18px 20px;
+      font-size: 15px;
+      color: #2A2725;
+      border-bottom: 1px solid #E8E4DE;
+      vertical-align: top;
+    }
+    .ed-table tbody tr:hover { background: #F3EFEA; }
+    .ed-table tbody tr:last-child td { border-bottom: none; }
+
+    /* Print */
+    @media print {
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; }
+      body { background: white; }
+    }
+
+    /* Section label */
+    .sec-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #A37B5C;
+    }
+
+    /* Thin rule */
+    .thin-rule { height: 1px; background: #DCD7D0; }
+
+    /* Callout box */
+    .callout-box {
+      border-left: 4px solid #A37B5C;
+      padding-left: 32px;
+    }
+    .callout-box p { color: #1C1B1A; }
+
+    /* Positioning card */
+    .pos-card {
+      transition: all .3s ease;
+      cursor: default;
+    }
+    .pos-card.recommended {
+      background: #F3EFEA;
+      border-color: #A37B5C;
+    }
+
+    /* Feature row hover */
+    .feat-row { transition: background .2s; }
+    .feat-row:hover { background: #F3EFEA; }
+
+    /* Bullet style */
+    .ed-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+      color: #2A2725;
+      line-height: 1.85;
+    }
+    .ed-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 6px;
+      height: 6px;
+      background: #A37B5C;
+      border-radius: 50%;
+    }
+
+    /* Number circle */
+    .num-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid #A37B5C;
+      border-radius: 50%;
+      font-family: 'Noto Serif SC', Georgia, serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: #A37B5C;
+      flex-shrink: 0;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F8F6F2; }
+    ::-webkit-scrollbar-thumb { background: #C9C3BA; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A37B5C; }
+
+    /* Messaging quote */
+    .msg-quote {
+      font-family: 'Noto Serif SC', Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.7;
+      color: #1C1B1A;
+    }
+
+    /* Benefit arrow */
+    .benefit-arrow {
+      color: #A37B5C;
+      font-weight: 700;
+    }
+
+    /* Section page structure connector */
+    .section-connector {
+      width: 2px;
+      background: #E8E4DE;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="bg-sand text-ink antialiased">
+
+  <!-- ===== STICKY NAV ===== -->
+  <nav class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-line">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="flex items-center justify-between h-[72px]">
+        <a href="#top" class="flex items-center gap-2.5">
+          <span class="font-display font-bold text-base tracking-tight text-ink">CHITA LIVING</span>
+          <span class="text-xs text-muted tracking-[0.15em] uppercase hidden sm:inline font-medium">Landing Page Strategy</span>
+        </a>
+        <div class="hidden lg:flex items-center gap-7 text-sm">
+          <a href="#positioning" class="nav-link" data-section="positioning">页面定位</a>
+          <a href="#messaging" class="nav-link" data-section="messaging">传播框架</a>
+          <a href="#structure" class="nav-link" data-section="structure">内容结构</a>
+          <a href="#features" class="nav-link" data-section="features">功能转化</a>
+          <a href="#strategy" class="nav-link" data-section="strategy">战略建议</a>
+          <a href="#faq" class="nav-link" data-section="faq">FAQ</a>
+        </div>
+        <button id="mobileMenuBtn" class="lg:hidden p-2 text-ink">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="mobileMenu" class="hidden lg:hidden pb-5 flex-col gap-1 border-t border-line pt-3">
+        <a href="#positioning" class="mobile-link block px-2 py-2.5 text-sm text-ink-soft hover:text-camel font-medium">页面定位</a>
+        <a href="#messaging" class="mobile-link block px-2 py-2.5 text-sm text-ink-soft hover:text-camel font-medium">传播框架</a>
+        <a href="#structure" class="mobile-link block px-2 py-2.5 text-sm text-ink-soft hover:text-camel font-medium">内容结构</a>
+        <a href="#features" class="mobile-link block px-2 py-2.5 text-sm text-ink-soft hover:text-camel font-medium">功能转化</a>
+        <a href="#strategy" class="mobile-link block px-2 py-2.5 text-sm text-ink-soft hover:text-camel font-medium">战略建议</a>
+        <a href="#faq" class="mobile-link block px-2 py-2.5 text-sm text-ink-soft hover:text-camel font-medium">FAQ</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header id="top" class="border-b border-line bg-white">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 pt-20 pb-16 lg:pt-32 lg:pb-24">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="sec-label">落地页策略 &amp; 内容指南</span>
+        <span class="thin-rule flex-1 max-w-[60px]"></span>
+        <span class="text-sm text-muted font-medium">2026.08</span>
+      </div>
+      <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] text-ink max-w-4xl">
+        Reclining Comfort
+        <span class="block font-normal text-muted mt-3 text-2xl md:text-3xl lg:text-4xl">落地页策略与指南</span>
+      </h1>
+      <p class="mt-8 text-base md:text-lg text-ink-soft max-w-2xl leading-[1.85]">
+        为 CHITA LIVING Reclining Comfort 品类落地页制定完整的定位方向、信息传播框架、页面内容结构与功能—利益点转化策略，构建一个兼具战略叙事与转化功能的品类型落地页。
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-5">
+        <a href="#positioning" class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-ink text-sand text-sm font-semibold hover:bg-camel transition-colors duration-300">
+          阅读指南
+          <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        </a>
+        <button onclick="window.print()" class="no-print inline-flex items-center gap-2 text-sm text-ink-soft font-medium hover:text-camel transition-colors">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          导出 / 打印
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 1. PAGE POSITIONING ===== -->
+  <section id="positioning" class="border-b border-line">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+      <span class="sec-label">01 — Page Positioning</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-4 text-ink">推荐的页面定位</h2>
+
+      <!-- Page Role -->
+      <div class="mt-12 grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-8 lg:gap-12">
+        <div>
+          <h3 class="font-display text-lg font-bold text-ink">页面角色</h3>
+        </div>
+        <div class="max-w-3xl">
+          <p class="text-base text-ink-soft leading-[1.9]">
+            该页面应作为一个兼具战略叙事与转化功能的<strong class="text-ink">品类型落地页</strong>：向消费者传递 CHITA 对 Reclining comfort 的独特理念，教育用户理解不同产品形态与利益点，并引导用户前往最相关的 recliner、power recliner 或 reclining sofa 系列产品页。该页面不应仅是一个普通的产品目录页。
+          </p>
+        </div>
+      </div>
+
+      <div class="thin-rule my-12"></div>
+
+      <!-- Target Audience -->
+      <div class="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-8 lg:gap-12">
+        <div>
+          <h3 class="font-display text-lg font-bold text-ink">目标受众</h3>
+        </div>
+        <div class="max-w-3xl">
+          <p class="text-base text-ink-soft leading-[1.9] mb-4">
+            目标受众是注重设计感的<strong class="text-ink">舒适追求型消费者</strong>：他们希望拥有一个更放松的客厅空间，关注家具的外观设计，并正在评估 Reclining furniture 是否适合自己的家居风格与生活习惯。
+          </p>
+          <p class="text-base text-ink-soft leading-[1.9]">
+            这一群体包括正在布置客厅的情侣/家庭、希望升级娱乐座椅体验的消费者，以及出于哺乳、恢复或长时间舒适支撑需求的特定生活阶段购买者。
+          </p>
+        </div>
+      </div>
+
+      <div class="thin-rule my-12"></div>
+
+      <!-- Core Customer Promise -->
+      <div class="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-8 lg:gap-12">
+        <div>
+          <h3 class="font-display text-lg font-bold text-ink">核心客户承诺</h3>
+        </div>
+        <div class="max-w-3xl">
+          <div class="callout-box">
+            <p class="msg-quote">
+              CHITA 帮助消费者在家中获得更好的放松体验——通过既舒适又美观的 Reclining furniture。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="thin-rule my-12"></div>
+
+      <!-- Recommended Positioning Direction -->
+      <div class="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-8 lg:gap-12">
+        <div>
+          <h3 class="font-display text-lg font-bold text-ink">推荐的定位方向</h3>
+          <p class="text-sm text-muted mt-2 leading-relaxed">本次评估了三个候选方向</p>
+        </div>
+        <div class="max-w-3xl">
+          <!-- 3 positioning options -->
+          <div class="space-y-6">
+            <!-- Option 1 -->
+            <div class="pos-card border border-line p-6 lg:p-8 rounded-md">
+              <div class="flex items-start gap-4">
+                <span class="text-xs2 font-bold text-muted tracking-wider uppercase mt-1">A</span>
+                <div class="flex-1">
+                  <h4 class="font-bold text-ink text-base mb-2">Reclining furniture solution</h4>
+                  <p class="text-sm text-muted leading-[1.8]">躺卧家具解决方案</p>
+                  <div class="mt-3 flex items-center gap-2">
+                    <i data-lucide="x" class="w-4 h-4 text-muted"></i>
+                    <span class="text-sm text-muted font-medium">过于泛化，无法与品类领导者形成差异化</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Option 2 (Recommended) -->
+            <div class="pos-card recommended border-2 p-6 lg:p-8 rounded-md">
+              <div class="flex items-start gap-4">
+                <span class="text-xs2 font-bold text-camel tracking-wider uppercase mt-1">B</span>
+                <div class="flex-1">
+                  <div class="flex items-center gap-3 mb-2">
+                    <h4 class="font-bold text-ink text-base">Modern motion comfort experience</h4>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-camel text-white text-xs font-bold rounded-md tracking-wide">推荐</span>
+                  </div>
+                  <p class="text-sm text-ink-soft leading-[1.8] mb-3">现代动态舒适体验</p>
+                  <p class="text-sm text-ink-soft leading-[1.8]">
+                    在品类相关性、高端感与差异化之间取得了良好平衡，能够区别于传统笨重的 recliner 品牌。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Option 3 -->
+            <div class="pos-card border border-line p-6 lg:p-8 rounded-md">
+              <div class="flex items-start gap-4">
+                <span class="text-xs2 font-bold text-muted tracking-wider uppercase mt-1">C</span>
+                <div class="flex-1">
+                  <h4 class="font-bold text-ink text-base mb-2">Personalized relaxation at home</h4>
+                  <p class="text-sm text-muted leading-[1.8]">居家个性化放松</p>
+                  <div class="mt-3 flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="w-4 h-4 text-muted"></i>
+                    <span class="text-sm text-muted font-medium">情感层面很有力，但相对产品叙事而言范围过于宽泛</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recommendation conclusion -->
+          <div class="callout-box mt-8">
+            <p class="text-base leading-[1.9]">
+              <strong class="text-ink">推荐方向：Modern motion comfort experience（现代动态舒适体验）。</strong>
+              该方向既紧密贴合真实的产品属性（motion 功能、舒适机制），又能在情感与设计叙事层面超越 Ashley 与 La-Z-Boy 当前的表达方式。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. MESSAGING FRAMEWORK ===== -->
+  <section id="messaging" class="border-b border-line bg-white">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+      <span class="sec-label">02 — Messaging Framework</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-4 text-ink">推荐的信息传播框架</h2>
+
+      <!-- Hero Messaging -->
+      <div class="mt-12 grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-8 lg:gap-12">
+        <div>
+          <h3 class="font-display text-lg font-bold text-ink">Hero 主视觉信息方向</h3>
+        </div>
+        <div class="max-w-3xl">
+          <div class="callout-box">
+            <p class="msg-quote mb-5">
+              "Modern reclining comfort, designed for real living."
+            </p>
+            <p class="text-sm text-muted leading-[1.8] italic mb-5">
+              现代化的 Reclining comfort，为真实生活而设计
+            </p>
+            <div class="thin-rule mb-5"></div>
+            <p class="msg-quote">
+              "Discover recliners and reclining sofas that help you unwind, recharge, and stay comfortable longer—without compromising the style of your space."
+            </p>
+            <p class="text-sm text-muted leading-[1.8] italic mt-3">
+              发现能帮助你放松身心、恢复精力、并长时间保持舒适的 recliner 与 reclining sofa，同时不必牺牲空间的风格美感
+            </p>
+          </div>
+          <p class="mt-6 text-sm text-ink-soft leading-[1.85]">
+            这套信息之所以有效，是因为它直接化解了该品类的核心矛盾：消费者既想要舒适科技与放松体验，又不希望家具显得笨重、过时或纯粹功能化。
+          </p>
+        </div>
+      </div>
+
+      <div class="thin-rule my-12"></div>
+
+      <!-- Core Value Proposition -->
+      <div class="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-8 lg:gap-12">
+        <div>
+          <h3 class="font-display text-lg font-bold text-ink">核心价值主张</h3>
+        </div>
+        <div class="max-w-3xl">
+          <p class="text-base text-ink-soft leading-[1.9]">
+            CHITA 应传递的核心信息是：Reclining comfort 是一种<strong class="text-ink">更好的居家生活方式</strong>——提供更多支撑、更强的灵活性、更轻松的使用体验，以及比传统 recliner 印象更高一档的外观设计。它所解决的客户问题在于：消费者理想中在客厅获得的感受，与普通座椅在长时间使用后实际带来的体验之间存在差距。
+          </p>
+        </div>
+      </div>
+
+      <div class="thin-rule my-12"></div>
+
+      <!-- Key Customer Benefits -->
+      <div class="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-8 lg:gap-12">
+        <div>
+          <h3 class="font-display text-lg font-bold text-ink">关键客户利益点</h3>
+        </div>
+        <div class="max-w-3xl">
+          <ul class="ed-list">
+            <li>能够灵活适应阅读、追剧、哺乳、恢复或睡前放松等多种场景的支撑体验。</li>
+            <li>Motion 功能减少了"舒适"与"美观"之间的取舍。</li>
+            <li>覆盖 recliner、power recliner 与 reclining sofa 的多种产品选择，满足不同空间与生活习惯的需求。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="thin-rule my-12"></div>
+
+      <!-- Emotional Narrative -->
+      <div class="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-8 lg:gap-12">
+        <div>
+          <h3 class="font-display text-lg font-bold text-ink">情感叙事角度</h3>
+        </div>
+        <div class="max-w-3xl">
+          <p class="text-base text-ink-soft leading-[1.9] mb-4">
+            情感主题应聚焦于：
+          </p>
+          <div class="callout-box mb-4">
+            <p class="msg-quote">
+              "你家中最喜欢的那个座位，被重新定义。"
+            </p>
+          </div>
+          <p class="text-base text-ink-soft leading-[1.9]">
+            页面应将 Reclining furniture 呈现为——不是一种笨重的享乐型家具，而是一个让一天的疲惫得以软化下来的空间：无论是下班后、哄睡孩子后、招待完客人后，还是独自安静片刻的时候。
+          </p>
+        </div>
+      </div>
+
+      <div class="thin-rule my-12"></div>
+
+      <!-- What CHITA Should Communicate + Why Choose CHITA -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+        <div>
+          <h3 class="font-display text-lg font-bold text-ink mb-4">CHITA 应传达的信息</h3>
+          <ul class="ed-list">
+            <li>CHITA 让 Reclining comfort 变得现代，而不是老式的。</li>
+            <li>CHITA 的家具能够适应真实的日常生活场景，而不仅仅是观影之夜。</li>
+            <li>CHITA 同时重视家具的使用体验感，也重视它在空间中的美观呈现。</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-bold text-ink mb-4">消费者为何应选择 CHITA</h3>
+          <ul class="ed-list">
+            <li>提供了一种传统 recliner 品牌尚未充分展现的设计视角。</li>
+            <li>用通俗易懂、以利益点为导向的语言，解释 power motion、adjustable headrest、swivel（旋转功能）、wall-saving design（省空间设计）等舒适科技。</li>
+            <li>以真实生活场景为核心构建产品故事，而非单纯堆砌功能列表。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. LANDING PAGE CONTENT STRUCTURE ===== -->
+  <section id="structure" class="border-b border-line">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+      <span class="sec-label">03 — Content Structure</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-4 text-ink">落地页结构建议</h2>
+      <p class="mt-6 text-base text-ink-soft max-w-2xl leading-[1.85]">
+        推荐的页面由 8 个核心版块构成，从建立定位到承接搜索需求，形成完整的品类型落地页体验。
+      </p>
+
+      <!-- Content Structure Table -->
+      <div class="mt-12 overflow-x-auto">
+        <table class="ed-table min-w-[900px]">
+          <thead>
+            <tr>
+              <th class="w-[140px]">版块</th>
+              <th class="w-[140px]">目的</th>
+              <th class="w-[200px]">关键信息</th>
+              <th>文案方向</th>
+              <th class="w-[180px]">视觉方向</th>
+              <th class="w-[180px]">重点产品/功能</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong class="text-ink">Hero</strong></td>
+              <td>建立定位与核心承诺</td>
+              <td>Reclining comfort 也可以是现代、美观且具有修复感的。</td>
+              <td>"Modern reclining comfort for the way you live now."</td>
+              <td>精致现代的客厅场景，而非过度堆砌的影院式布置。</td>
+              <td>具有高端造型的代表性 recliner 或 sofa。</td>
+            </tr>
+            <tr>
+              <td><strong class="text-ink">为什么 Reclining Comfort 很重要</strong></td>
+              <td>重塑品类认知</td>
+              <td>更好的座椅能够改变人们在家放松的方式。</td>
+              <td>说明长时间舒适、支撑性与易用性。</td>
+              <td>展示人们阅读、看电视、放松身心的场景。</td>
+              <td>recliner、reclining sofa、power 系列产品。</td>
+            </tr>
+            <tr>
+              <td><strong class="text-ink">选择适合你的 Comfort 方式</strong></td>
+              <td>说明产品形态差异</td>
+              <td>不同的产品形态适合不同的空间与生活方式。</td>
+              <td>对比 recliner、power recliner、reclining sofa、sectional。</td>
+              <td>简洁清晰的对比卡片或图块。</td>
+              <td>与真实搜索需求对应的品类入口。</td>
+            </tr>
+            <tr>
+              <td><strong class="text-ink">功能与科技说明</strong></td>
+              <td>将参数转化为价值</td>
+              <td>只有与日常舒适场景结合，motion 功能才真正有意义。</td>
+              <td>解释 headrest、swivel、wall-saving design、power、lumbar support、zero gravity。</td>
+              <td>产品细节特写并配合功能标注。</td>
+              <td>power recliner、wall recliner、zero gravity 相关机制。</td>
+            </tr>
+            <tr>
+              <td><strong class="text-ink">生活场景展示</strong></td>
+              <td>建立情感共鸣</td>
+              <td>一个页面，多种放松方式。</td>
+              <td>阅读角、家庭观影之夜、婴儿房、恢复期、小空间居住场景。</td>
+              <td>多个温暖自然的居家生活场景。</td>
+              <td>旋转款 recliner、nursery glider、reclining sofa。</td>
+            </tr>
+            <tr>
+              <td><strong class="text-ink">产品展示区</strong></td>
+              <td>促进转化</td>
+              <td>找到最适合你家的 CHITA reclining 款式。</td>
+              <td>精选产品卡片，配以简洁的舒适故事。</td>
+              <td>结合场景图与产品细节图的产品网格布局。</td>
+              <td>热销款与差异化设计的代表产品。</td>
+            </tr>
+            <tr>
+              <td><strong class="text-ink">客户信任证明</strong></td>
+              <td>降低决策阻力</td>
+              <td>舒适感也需要值得信赖。</td>
+              <td>用户评价、材质品质、组装便利性、物流与质保信息（如有）。</td>
+              <td>评分展示、用户评价引用、产品细节图。</td>
+              <td>CHITA 自身的信任证明点；如有第三方验证内容亦可纳入。</td>
+            </tr>
+            <tr>
+              <td><strong class="text-ink">FAQ</strong></td>
+              <td>承接搜索需求</td>
+              <td>回答消费者已经在搜索的问题。</td>
+              <td>覆盖小空间适用性、power vs manual、背部支撑、空间规划、日常保养。</td>
+              <td>简洁、易读的手风琴式问答模块。</td>
+              <td>基于真实消费者搜索行为提炼的 FAQ 主题。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. FEATURE-TO-BENEFIT STRATEGY ===== -->
+  <section id="features" class="border-b border-line bg-white">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+      <span class="sec-label">04 — Feature-to-Benefit</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-4 text-ink">功能—利益点转化策略</h2>
+      <p class="mt-6 text-base text-ink-soft max-w-2xl leading-[1.85]">
+        将每一项产品功能层层转化为功能性优势、客户利益点与情感利益点，并提炼推荐传播信息。
+      </p>
+
+      <!-- Feature-Benefit Table -->
+      <div class="mt-12 overflow-x-auto">
+        <table class="ed-table min-w-[1000px]">
+          <thead>
+            <tr>
+              <th class="w-[160px]">功能 (Feature)</th>
+              <th class="w-[200px]">功能性优势</th>
+              <th class="w-[200px]">客户利益点</th>
+              <th class="w-[180px]">情感利益点</th>
+              <th>推荐传播信息</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="feat-row">
+              <td><strong class="text-ink">Power recline</strong></td>
+              <td>轻松调整坐卧姿势，几乎不费力</td>
+              <td>长时间使用中可平顺地调整舒适度</td>
+              <td>感觉毫不费力、体验高端</td>
+              <td><span class="font-display italic text-camel">"Comfort at the touch of a button."</span></td>
+            </tr>
+            <tr class="feat-row">
+              <td><strong class="text-ink">Adjustable headrest</strong></td>
+              <td>更好的颈部与上背部支撑</td>
+              <td>阅读、观影、休憩更加轻松</td>
+              <td>感觉这份支撑是为自己量身定制的</td>
+              <td><span class="font-display italic text-camel">"Support where you need it most."</span></td>
+            </tr>
+            <tr class="feat-row">
+              <td><strong class="text-ink">Zero-wall / Wall recliner 设计</strong></td>
+              <td>所需的贴墙空间更小</td>
+              <td>更适合小空间使用</td>
+              <td>减少对空间规划的担忧</td>
+              <td><span class="font-display italic text-camel">"Big comfort, smarter footprint."</span></td>
+            </tr>
+            <tr class="feat-row">
+              <td><strong class="text-ink">旋转底座 (Swivel base)</strong></td>
+              <td>可在房间内灵活转动方向</td>
+              <td>更便于交流互动、动线更顺畅</td>
+              <td>感觉更加灵活、随心</td>
+              <td><span class="font-display italic text-camel">"Comfort that moves with the moment."</span></td>
+            </tr>
+            <tr class="feat-row">
+              <td><strong class="text-ink">Zero gravity recline</strong></td>
+              <td>更进阶的躺卧支撑与抬腿功能</td>
+              <td>更好的压力缓解与长时间舒适体验</td>
+              <td>感觉轻盈、身心得到修复</td>
+              <td><span class="font-display italic text-camel">"Recline into deeper relief."</span></td>
+            </tr>
+            <tr class="feat-row">
+              <td><strong class="text-ink">Lumbar support</strong></td>
+              <td>增强腰部支撑</td>
+              <td>长时间使用中更加舒适</td>
+              <td>感觉被细心照顾、被支撑着</td>
+              <td><span class="font-display italic text-camel">"Designed to help you settle in and stay comfortable longer."</span></td>
+            </tr>
+            <tr class="feat-row">
+              <td><strong class="text-ink">高级面料/皮革材质</strong></td>
+              <td>更优的触感体验与视觉呈现</td>
+              <td>家具整体更柔软、更有质感、更高端</td>
+              <td>为空间的整体美感感到自豪</td>
+              <td><span class="font-display italic text-camel">"Elevated comfort, refined finish."</span></td>
+            </tr>
+            <tr class="feat-row">
+              <td><strong class="text-ink">电池组兼容/更少走线设计</strong></td>
+              <td>摆放位置更加灵活</td>
+              <td>房间外观更整洁、不受插座位置限制</td>
+              <td>感觉更简约、更清爽</td>
+              <td><span class="font-display italic text-camel">"Comfort that fits your space, not just your outlet."</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Feature transformation flow -->
+      <div class="mt-16">
+        <h3 class="font-display text-lg font-bold text-ink mb-8">转化逻辑示意</h3>
+        <div class="border border-line rounded-md bg-sand p-8 lg:p-10">
+          <div class="flex flex-col lg:flex-row items-start lg:items-center gap-4 lg:gap-6">
+            <div class="text-center lg:text-left">
+              <span class="text-xs2 font-bold text-muted tracking-wider uppercase block mb-1">输入</span>
+              <span class="font-bold text-ink text-base">产品功能</span>
+              <p class="text-sm text-muted mt-1">Feature</p>
+            </div>
+            <i data-lucide="arrow-right" class="w-5 h-5 text-camel hidden lg:block"></i>
+            <i data-lucide="arrow-down" class="w-5 h-5 text-camel lg:hidden"></i>
+            <div class="text-center lg:text-left">
+              <span class="text-xs2 font-bold text-muted tracking-wider uppercase block mb-1">第一步</span>
+              <span class="font-bold text-ink text-base">功能性优势</span>
+              <p class="text-sm text-muted mt-1">Functional Advantage</p>
+            </div>
+            <i data-lucide="arrow-right" class="w-5 h-5 text-camel hidden lg:block"></i>
+            <i data-lucide="arrow-down" class="w-5 h-5 text-camel lg:hidden"></i>
+            <div class="text-center lg:text-left">
+              <span class="text-xs2 font-bold text-muted tracking-wider uppercase block mb-1">第二步</span>
+              <span class="font-bold text-ink text-base">客户利益点</span>
+              <p class="text-sm text-muted mt-1">Customer Benefit</p>
+            </div>
+            <i data-lucide="arrow-right" class="w-5 h-5 text-camel hidden lg:block"></i>
+            <i data-lucide="arrow-down" class="w-5 h-5 text-camel lg:hidden"></i>
+            <div class="text-center lg:text-left">
+              <span class="text-xs2 font-bold text-camel tracking-wider uppercase block mb-1">第三步</span>
+              <span class="font-bold text-ink text-base">情感利益点</span>
+              <p class="text-sm text-muted mt-1">Emotional Benefit</p>
+            </div>
+            <i data-lucide="arrow-right" class="w-5 h-5 text-camel hidden lg:block"></i>
+            <i data-lucide="arrow-down" class="w-5 h-5 text-camel lg:hidden"></i>
+            <div class="text-center lg:text-left border-l-4 border-camel pl-4 lg:pl-6">
+              <span class="text-xs2 font-bold text-camel tracking-wider uppercase block mb-1">输出</span>
+              <span class="font-bold text-camel text-base">推荐传播信息</span>
+              <p class="text-sm text-muted mt-1">Messaging</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. FINAL STRATEGIC RECOMMENDATION ===== -->
+  <section id="strategy" class="border-b border-line">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+      <span class="sec-label">05 — Strategic Recommendation</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-4 text-ink">最终战略建议</h2>
+      <p class="mt-6 text-base text-ink-soft max-w-2xl leading-[1.85]">
+        综合 定位方向、传播框架、页面结构与功能转化策略，形成 7 条最终战略建议。
+      </p>
+
+      <div class="mt-12 space-y-0">
+        <!-- Rec 1 -->
+        <div class="grid grid-cols-1 lg:grid-cols-[60px_1fr] gap-4 lg:gap-8 py-8 border-b border-line-soft">
+          <div class="num-circle">1</div>
+          <div class="max-w-3xl">
+            <h3 class="font-bold text-ink text-lg mb-2">推荐定位</h3>
+            <p class="text-base text-ink-soft leading-[1.85]">
+              CHITA 应占据"<strong class="text-ink">Modern reclining comfort（现代化 Reclining comfort）</strong>"这一定位，而不是与其他品牌在通用型 recliner 零售商定位上正面竞争。
+            </p>
+          </div>
+        </div>
+
+        <!-- Rec 2 -->
+        <div class="grid grid-cols-1 lg:grid-cols-[60px_1fr] gap-4 lg:gap-8 py-8 border-b border-line-soft">
+          <div class="num-circle">2</div>
+          <div class="max-w-3xl">
+            <h3 class="font-bold text-ink text-lg mb-2">核心客户承诺</h3>
+            <p class="text-base text-ink-soft leading-[1.85]">
+              CHITA 帮助消费者在家中获得<strong class="text-ink">更好的放松体验</strong>——通过既舒适又美观的 Reclining furniture。
+            </p>
+          </div>
+        </div>
+
+        <!-- Rec 3 -->
+        <div class="grid grid-cols-1 lg:grid-cols-[60px_1fr] gap-4 lg:gap-8 py-8 border-b border-line-soft">
+          <div class="num-circle">3</div>
+          <div class="max-w-3xl">
+            <h3 class="font-bold text-ink text-lg mb-2">推荐传播角度</h3>
+            <p class="text-base text-ink-soft leading-[1.85]">
+              强调日常层面的<strong class="text-ink">身心修复</strong>、直观易用的舒适体验以及更高端的设计感——而非过度堆砌的影院式座椅或老式 recliner 的刻板印象。
+            </p>
+          </div>
+        </div>
+
+        <!-- Rec 4 -->
+        <div class="grid grid-cols-1 lg:grid-cols-[60px_1fr] gap-4 lg:gap-8 py-8 border-b border-line-soft">
+          <div class="num-circle">4</div>
+          <div class="max-w-3xl">
+            <h3 class="font-bold text-ink text-lg mb-2">关键差异化机会</h3>
+            <p class="text-base text-ink-soft leading-[1.85]">
+              更具设计感的产品造型、更清晰的功能教育内容、更平和的生活方式叙事，以及在<strong class="text-ink">美学与 motion comfort 之间</strong>建立更紧密的关联。
+            </p>
+          </div>
+        </div>
+
+        <!-- Rec 5 -->
+        <div class="grid grid-cols-1 lg:grid-cols-[60px_1fr] gap-4 lg:gap-8 py-8 border-b border-line-soft">
+          <div class="num-circle">5</div>
+          <div class="max-w-3xl">
+            <h3 class="font-bold text-ink text-lg mb-2">推荐的 SEO 关键词重点</h3>
+            <p class="text-base text-ink-soft leading-[1.85] mb-4">
+              优先聚焦以下关键词，并辅以教育型与比较型长尾关键词（完整关键词分析详见配套的市场研究与 SEO 报告）。
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-block px-3.5 py-1.5 border border-ink bg-ink text-sand text-sm font-semibold rounded-md">Reclining furniture</span>
+              <span class="inline-block px-3.5 py-1.5 border border-ink bg-ink text-sand text-sm font-semibold rounded-md">Reclining sofa</span>
+              <span class="inline-block px-3.5 py-1.5 border border-ink bg-ink text-sand text-sm font-semibold rounded-md">Power recliner</span>
+              <span class="inline-block px-3.5 py-1.5 border border-ink bg-ink text-sand text-sm font-semibold rounded-md">Recliner chair</span>
+              <span class="inline-block px-3.5 py-1.5 border border-ink bg-ink text-sand text-sm font-semibold rounded-md">Wall recliner</span>
+              <span class="inline-block px-3.5 py-1.5 border border-ink bg-ink text-sand text-sm font-semibold rounded-md">Zero gravity recliner</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rec 6 -->
+        <div class="grid grid-cols-1 lg:grid-cols-[60px_1fr] gap-4 lg:gap-8 py-8 border-b border-line-soft">
+          <div class="num-circle">6</div>
+          <div class="max-w-3xl">
+            <h3 class="font-bold text-ink text-lg mb-2">推荐页面结构</h3>
+            <p class="text-base text-ink-soft leading-[1.85]">
+              构建一个融合<strong class="text-ink">编辑型内容与电商转化</strong>的混合式落地页，包括 Hero、品类教育、功能转化说明、生活场景展示、精选产品展示、信任证明以及 FAQ 模块。
+            </p>
+          </div>
+        </div>
+
+        <!-- Rec 7 -->
+        <div class="grid grid-cols-1 lg:grid-cols-[60px_1fr] gap-4 lg:gap-8 py-8">
+          <div class="num-circle">7</div>
+          <div class="max-w-3xl">
+            <h3 class="font-bold text-ink text-lg mb-2">推荐的视觉叙事方向</h3>
+            <p class="text-base text-ink-soft leading-[1.85]">
+              采用明亮、现代的居家空间与真实可感的生活瞬间，将 Reclining comfort 呈现为融入精致日常生活的一部分，而非局限于"男性专属娱乐室"或纯粹的影院场景。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. FAQ ===== -->
+  <section id="faq" class="border-b border-line bg-white">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+      <span class="sec-label">06 — FAQ</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-4 text-ink">常见问题</h2>
+      <p class="mt-6 text-base text-ink-soft max-w-2xl leading-[1.85]">
+        基于消费者真实搜索行为提炼的 FAQ 主题方向，用于落地页手风琴式问答模块。
+      </p>
+
+      <div class="mt-12 max-w-3xl space-y-0">
+        <!-- FAQ 1 -->
+        <details class="border-b border-line group">
+          <summary class="flex items-center justify-between py-5">
+            <span class="font-bold text-ink text-base">小空间是否适合使用 Reclining furniture？</span>
+            <i data-lucide="chevron-down" class="chevron w-5 h-5 text-camel flex-shrink-0 ml-4"></i>
+          </summary>
+          <div class="acc-body pb-6 pr-10">
+            <p class="text-base text-ink-soft leading-[1.85]">
+              适合。CHITA 的 Zero-wall / Wall recliner 设计所需的贴墙空间更小，非常适合小户型或紧凑客厅使用。推荐传播信息："Big comfort, smarter footprint."
+            </p>
+          </div>
+        </details>
+
+        <!-- FAQ 2 -->
+        <details class="border-b border-line group">
+          <summary class="flex items-center justify-between py-5">
+            <span class="font-bold text-ink text-base">Power recliner 和 Manual recliner 有什么区别？</span>
+            <i data-lucide="chevron-down" class="chevron w-5 h-5 text-camel flex-shrink-0 ml-4"></i>
+          </summary>
+          <div class="acc-body pb-6 pr-10">
+            <p class="text-base text-ink-soft leading-[1.85]">
+              Power recliner 通过电动按钮轻松调整坐卧姿势，几乎不费力，适合长时间使用中平顺调整舒适度。Manual recliner 则通过手动杆操作。Power 版本带来更高端、更毫不费力的体验。推荐传播信息："Comfort at the touch of a button."
+            </p>
+          </div>
+        </details>
+
+        <!-- FAQ 3 -->
+        <details class="border-b border-line group">
+          <summary class="flex items-center justify-between py-5">
+            <span class="font-bold text-ink text-base">Reclining furniture 能提供足够的背部支撑吗？</span>
+            <i data-lucide="chevron-down" class="chevron w-5 h-5 text-camel flex-shrink-0 ml-4"></i>
+          </summary>
+          <div class="acc-body pb-6 pr-10">
+            <p class="text-base text-ink-soft leading-[1.85]">
+              可以。CHITA 的 Adjustable headrest 提供更好的颈部与上背部支撑，Lumbar support 增强腰部支撑，Zero gravity recline 提供更进阶的躺卧支撑与抬腿功能，实现更好的压力缓解与长时间舒适体验。推荐传播信息："Support where you need it most."
+            </p>
+          </div>
+        </details>
+
+        <!-- FAQ 4 -->
+        <details class="border-b border-line group">
+          <summary class="flex items-center justify-between py-5">
+            <span class="font-bold text-ink text-base">如何为我的客厅选择合适的 Reclining furniture？</span>
+            <i data-lucide="chevron-down" class="chevron w-5 h-5 text-camel flex-shrink-0 ml-4"></i>
+          </summary>
+          <div class="acc-body pb-6 pr-10">
+            <p class="text-base text-ink-soft leading-[1.85]">
+              不同的产品形态适合不同的空间与生活方式。Recliner 适合单人放松角落，Power recliner 适合追求便捷体验的用户，Reclining sofa 适合家庭共享空间，Sectional 适合更大的客厅布局。页面应提供简洁清晰的产品形态对比，帮助用户根据空间大小和生活习惯做出选择。
+            </p>
+          </div>
+        </details>
+
+        <!-- FAQ 5 -->
+        <details class="border-b border-line group">
+          <summary class="flex items-center justify-between py-5">
+            <span class="font-bold text-ink text-base">Reclining furniture 的日常保养需要注意什么？</span>
+            <i data-lucide="chevron-down" class="chevron w-5 h-5 text-camel flex-shrink-0 ml-4"></i>
+          </summary>
+          <div class="acc-body pb-6 pr-10">
+            <p class="text-base text-ink-soft leading-[1.85]">
+              日常保养建议包括：定期用软布擦拭表面灰尘，避免阳光直射和高温环境，按照面料/皮革材质使用专用清洁剂，避免液体长时间接触。CHITA 选用的高级面料/皮革材质具有更优的触感体验与视觉呈现，推荐传播信息："Elevated comfort, refined finish."
+            </p>
+          </div>
+        </details>
+
+        <!-- FAQ 6 -->
+        <details class="border-b border-line group">
+          <summary class="flex items-center justify-between py-5">
+            <span class="font-bold text-ink text-base">Reclining furniture 会不会显得笨重或老式？</span>
+            <i data-lucide="chevron-down" class="chevron w-5 h-5 text-camel flex-shrink-0 ml-4"></i>
+          </summary>
+          <div class="acc-body pb-6 pr-10">
+            <p class="text-base text-ink-soft leading-[1.85]">
+              不会。这正是 CHITA 的核心差异化定位——"Modern reclining comfort, designed for real living." CHITA 让 Reclining comfort 变得现代，而不是老式的。家具能够适应真实的日常生活场景，同时重视使用体验感与在空间中的美观呈现，减少"舒适"与"美观"之间的取舍。
+            </p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-sand">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 py-16">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div>
+          <span class="font-display font-bold text-base text-ink">CHITA LIVING</span>
+          <p class="text-sm text-muted mt-2">Reclining Comfort — 落地页策略与指南</p>
+        </div>
+        <div class="text-sm text-muted">
+          <p>配套文档：市场研究与 SEO 分析报告</p>
+          <p class="mt-1">编制日期：2026.08</p>
+        </div>
+      </div>
+      <div class="thin-rule mt-10 mb-6"></div>
+      <p class="text-xs2 text-muted-l">本文档为内部战略指南，用于指导 CHITA LIVING Reclining Comfort 品类落地页的内容规划与设计开发。</p>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      mobileMenu.classList.toggle('flex');
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+      });
+    });
+
+    // Scroll spy — highlight active nav link
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function updateActiveLink() {
+      let current = '';
+      const scrollPos = window.scrollY + 100;
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+        if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-section') === current) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveLink);
+    updateActiveLink();
+  </script>
+</body>
+</html>
